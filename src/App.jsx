@@ -19,14 +19,16 @@ function ButtonShowcase() {
       <Section title="Filled — default shape">
         <Row label="Icon left">
           {sizes.map((s) => (
-            <Button key={s} variant="filled" size={s} iconLeft={icon}>
+            <Button key={s} variant="filled" size={s} iconLeft={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
         </Row>
         <Row label="Icon right">
           {sizes.map((s) => (
-            <Button key={s} variant="filled" size={s} iconRight={icon}>
+            <Button key={s} variant="filled" size={s} iconRight={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
@@ -46,12 +48,14 @@ function ButtonShowcase() {
               size={s}
               iconOnly
               iconLeft={icon}
+              tooltip="Send email"
             />
           ))}
         </Row>
         <Row label="Disabled">
           {sizes.map((s) => (
-            <Button key={s} variant="filled" size={s} iconLeft={icon} disabled>
+            <Button key={s} variant="filled" size={s} iconLeft={icon}
+              tooltip="Send email" disabled>
               {s}
             </Button>
           ))}
@@ -68,6 +72,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconLeft={icon}
+              tooltip="Send email"
             >
               {s}
             </Button>
@@ -81,6 +86,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconRight={icon}
+              tooltip="Send email"
             >
               {s}
             </Button>
@@ -102,6 +108,7 @@ function ButtonShowcase() {
               size={s}
               iconOnly
               iconLeft={icon}
+              tooltip="Send email"
             />
           ))}
         </Row>
@@ -113,6 +120,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconLeft={icon}
+              tooltip="Send email"
               disabled
             >
               {s}
@@ -125,21 +133,33 @@ function ButtonShowcase() {
       <Section title="Outlined — default shape">
         <Row label="Icon left">
           {sizes.map((s) => (
-            <Button key={s} variant="outlined" size={s} iconLeft={icon}>
+            <Button key={s} variant="outlined" size={s} iconLeft={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
         </Row>
         <Row label="Icon right">
           {sizes.map((s) => (
-            <Button key={s} variant="outlined" size={s} iconRight={icon}>
+            <Button
+              key={s}
+              variant="outlined"
+              size={s}
+              iconRight={icon}
+              tooltip="Send email"
+            >
               {s}
             </Button>
           ))}
         </Row>
         <Row label="No icon">
           {sizes.map((s) => (
-            <Button key={s} variant="outlined" size={s} onClick={() => console.log("MEHHH")}>
+            <Button
+              key={s}
+              variant="outlined"
+              size={s}
+              onClick={() => console.log("MEHHH")}
+            >
               {s} M
             </Button>
           ))}
@@ -152,6 +172,7 @@ function ButtonShowcase() {
               size={s}
               iconOnly
               iconLeft={icon}
+              tooltip="Send email"
             />
           ))}
         </Row>
@@ -162,6 +183,7 @@ function ButtonShowcase() {
               variant="outlined"
               size={s}
               iconLeft={icon}
+              tooltip="Send email"
               disabled
             >
               {s}
@@ -180,6 +202,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconLeft={icon}
+              tooltip="Send email"
             >
               {s}
             </Button>
@@ -193,6 +216,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconRight={icon}
+              tooltip="Send email"
             >
               {s}
             </Button>
@@ -214,6 +238,7 @@ function ButtonShowcase() {
               size={s}
               iconOnly
               iconLeft={icon}
+              tooltip="Send email"
             />
           ))}
         </Row>
@@ -225,6 +250,7 @@ function ButtonShowcase() {
               shape="pill"
               size={s}
               iconLeft={icon}
+              tooltip="Send email"
               disabled
             >
               {s}
@@ -237,14 +263,16 @@ function ButtonShowcase() {
       <Section title="Ghost">
         <Row label="Icon left">
           {sizes.map((s) => (
-            <Button key={s} variant="ghost" size={s} iconLeft={icon}>
+            <Button key={s} variant="ghost" size={s} iconLeft={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
         </Row>
         <Row label="Icon right">
           {sizes.map((s) => (
-            <Button key={s} variant="ghost" size={s} iconRight={icon}>
+            <Button key={s} variant="ghost" size={s} iconRight={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
@@ -258,12 +286,20 @@ function ButtonShowcase() {
         </Row>
         <Row label="Icon only">
           {sizes.map((s) => (
-            <Button key={s} variant="ghost" size={s} iconOnly iconLeft={icon} />
+            <Button
+              key={s}
+              variant="ghost"
+              size={s}
+              iconOnly
+              iconLeft={icon}
+              tooltip="Send email"
+            />
           ))}
         </Row>
         <Row label="Disabled">
           {sizes.map((s) => (
-            <Button key={s} variant="ghost" size={s} iconLeft={icon} disabled>
+            <Button key={s} variant="ghost" size={s} iconLeft={icon}
+              tooltip="Send email" disabled>
               {s}
             </Button>
           ))}
@@ -274,14 +310,16 @@ function ButtonShowcase() {
       <Section title="Link">
         <Row label="Icon left">
           {sizes.map((s) => (
-            <Button key={s} variant="link" size={s} iconLeft={icon}>
+            <Button key={s} variant="link" size={s} iconLeft={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
         </Row>
         <Row label="Icon right">
           {sizes.map((s) => (
-            <Button key={s} variant="link" size={s} iconRight={icon}>
+            <Button key={s} variant="link" size={s} iconRight={icon}
+              tooltip="Send email">
               {s}
             </Button>
           ))}
@@ -295,7 +333,8 @@ function ButtonShowcase() {
         </Row>
         <Row label="Disabled">
           {sizes.map((s) => (
-            <Button key={s} variant="link" size={s} iconLeft={icon} disabled>
+            <Button key={s} variant="link" size={s} iconLeft={icon}
+              tooltip="Send email" disabled>
               {s}
             </Button>
           ))}
@@ -305,17 +344,32 @@ function ButtonShowcase() {
       {/* ── RESPONSIVE COLLAPSE (resize window to test) ────── */}
       <Section title="Responsive collapse — resize window below sm (640px) to see icon-only">
         <Row label="Filled">
-          <Button variant="filled" size="md" iconLeft={icon}>
+          <Button
+            variant="filled"
+            size="md"
+            iconLeft={icon}
+            tooltip="Collapses on small"
+          >
             Collapses on small
           </Button>
         </Row>
         <Row label="Outlined">
-          <Button variant="outlined" size="md" iconLeft={icon}>
+          <Button
+            variant="outlined"
+            size="md"
+            iconLeft={icon}
+            tooltip="Collapses on small"
+          >
             Collapses on small
           </Button>
         </Row>
         <Row label="Icon right">
-          <Button variant="filled" size="md" iconRight={icon}>
+          <Button
+            variant="filled"
+            size="md"
+            iconRight={icon}
+            tooltip="Collapses on small"
+          >
             Collapses on small
           </Button>
         </Row>

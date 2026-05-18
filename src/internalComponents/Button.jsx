@@ -3,6 +3,12 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
 import { Button as ShadcnButton } from '@/components/ui/button' // shadcn/ui base
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
 // ---------------------------------------------------------------------------
@@ -17,7 +23,7 @@ import { cn } from '@/lib/utils'
 // ---------------------------------------------------------------------------
 
 const buttonVariants = cva(
-  'inline-flex items-center gap-2 font-medium whitespace-nowrap transition-colors duration-150',
+  'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors duration-150',
   {
     variants: {
       variant: {
@@ -33,12 +39,8 @@ const buttonVariants = cva(
           'bg-transparent text-primary border-0',
           'hover:bg-primary/10',
         ],
-        link: [
-          'bg-transparent text-primary border-0',
-          'underline underline-offset-2',
-          'hover:text-primary/80',
-          'h-auto px-0', // no box sizing for link
-        ],
+        // link: styles applied to the inner button only (see below)
+        link: [],
       },
       shape: {
         default: 'rounded-md',
@@ -53,11 +55,7 @@ const buttonVariants = cva(
     compoundVariants: [
       // ghost & link ignore shape — always flat corners
       { variant: 'ghost', class: 'rounded-md' },
-      { variant: 'link',  class: 'rounded-none' },
-      // link overrides size padding (no box)
-      { variant: 'link', size: 'sm', class: 'h-auto px-0 text-xs' },
-      { variant: 'link', size: 'md', class: 'h-auto px-0 text-sm' },
-      { variant: 'link', size: 'lg', class: 'h-auto px-0 text-base' },
+      { variant: 'link',  class: 'rounded-md' },
     ],
     defaultVariants: {
       variant: 'filled',
@@ -67,11 +65,25 @@ const buttonVariants = cva(
   }
 )
 
-// Square classes for icon-only mode per size
+// Size maps for icon-only and responsive collapse
 const iconOnlySizeMap = {
   sm: 'h-8 w-8 p-0',
   md: 'h-10 w-10 p-0',
   lg: 'h-12 w-12 p-0',
+}
+
+const responsiveIconOnlySizeMap = {
+  sm: 'max-sm:h-8 max-sm:w-8 max-sm:p-0',
+  md: 'max-sm:h-10 max-sm:w-10 max-sm:p-0',
+  lg: 'max-sm:h-12 max-sm:w-12 max-sm:p-0',
+}
+
+// Spacer sizes — the non-interactive wrapper that reserves layout space for
+// link buttons so they don't shift surrounding content.
+const linkSpacerSizeMap = {
+  sm: 'h-8 px-3 text-xs',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-12 px-6 text-base',
 }
 
 // ---------------------------------------------------------------------------
@@ -102,6 +114,7 @@ const Button = React.forwardRef(function Button(
     iconLeft,
     iconRight,
     iconOnly = false,
+    tooltip,
     className,
     children,
     ...props
@@ -112,8 +125,50 @@ const Button = React.forwardRef(function Button(
   const collapseIcon  = iconLeft ?? iconRight
   // Force square: explicit prop OR no label at all
   const forceIconOnly = iconOnly || !children
+  const isLink        = variant === 'link'
 
-  return (
+  const needsTooltip = tooltip && (forceIconOnly || (!forceIconOnly && collapseIcon))
+
+  // ── Link variant ────────────────────────────────────────────────────────
+  // The outer <span> is a non-interactive spacer that reserves the same h-
+  // and px- as other variants at this size, keeping the layout footprint
+  // identical. The actual <ShadcnButton> inside is h-auto p-0 so only the
+  // text and icons are clickable — the touch area hugs the content.
+  if (isLink) {
+    const linkButton = (
+      <span
+        className={cn(
+          'inline-flex items-center justify-center',
+          linkSpacerSizeMap[size],
+          className
+        )}
+      >
+        <ShadcnButton
+          ref={ref}
+          variant="ghost"
+          className={cn(
+            'h-auto p-0 rounded-sm text-primary border-0',
+            'hover:bg-transparent hover:text-primary/80',
+            'inline-flex items-center gap-2 font-medium',
+            size === 'sm' && 'text-xs',
+            size === 'md' && 'text-sm',
+            size === 'lg' && 'text-base',
+          )}
+          {...props}
+        >
+          {iconLeft && <span>{iconLeft}</span>}
+          <span className="underline underline-offset-2">{children}</span>
+          {iconRight && <span>{iconRight}</span>}
+        </ShadcnButton>
+      </span>
+    )
+
+    // Link buttons don't collapse to icon-only, so no responsive tooltip needed
+    return linkButton
+  }
+
+  // ── All other variants ───────────────────────────────────────────────────
+  const buttonEl = (
     <ShadcnButton
       ref={ref}
       // Pass "ghost" so shadcn doesn't inject its own background/border —
@@ -124,7 +179,7 @@ const Button = React.forwardRef(function Button(
         // Square dimensions when icon-only
         forceIconOnly && iconOnlySizeMap[size],
         // Auto-responsive: square below sm breakpoint when label + icon coexist
-        !forceIconOnly && collapseIcon && 'max-sm:h-8 max-sm:w-8 max-sm:p-0',
+        !forceIconOnly && collapseIcon && responsiveIconOnlySizeMap[size],
         className
       )}
       {...props}
@@ -161,6 +216,28 @@ const Button = React.forwardRef(function Button(
       )}
     </ShadcnButton>
   )
+
+  if (needsTooltip) {
+    return (
+      <TooltipProvider>
+        <Tooltip>
+          {forceIconOnly ? (
+            <>
+              <TooltipTrigger asChild>{buttonEl}</TooltipTrigger>
+              <TooltipContent>{tooltip}</TooltipContent>
+            </>
+          ) : (
+            <>
+              <TooltipTrigger asChild>{buttonEl}</TooltipTrigger>
+              <TooltipContent className="sm:hidden">{tooltip}</TooltipContent>
+            </>
+          )}
+        </Tooltip>
+      </TooltipProvider>
+    )
+  }
+
+  return buttonEl
 })
 
 Button.displayName = 'Button'
