@@ -67,7 +67,7 @@ import { Button } from '@/components/ui/button'
 
 ## Notes
 
-**Touch area:** Ghost and link buttons have the same hit box as filled and outlined at every size. The link underline is decorative and scoped to the text only.
+**Touch area:** Ghost buttons match the hit box of filled and outlined at every size. Link buttons reserve the same layout space via a non-interactive spacer, but the clickable area hugs the content only. The underline is decorative and scoped to the text.
 
 **Responsive collapse:** When a button has an icon and a label, it automatically collapses to icon-only below the `sm` breakpoint (640px). Pass a `tooltip` whenever using this pattern so the action remains discoverable on small screens.
 
